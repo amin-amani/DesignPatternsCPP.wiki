@@ -22,7 +22,7 @@ ProfilerStart("app.prof");
 ProfilerStop();
 ```
 
-pprof --web /home/app t app.prof 
+pprof --web /home/app  app.prof 
 
 
 ref:

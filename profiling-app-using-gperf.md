@@ -17,12 +17,12 @@ sudo make install
 ```
 #include <gperftools/profiler.h>
 
-ProfilerStart("myprofile.gpf");
+ProfilerStart("app.prof");
 //some code
 ProfilerStop();
 ```
 
-pprof --web /home/amin/build-SorterNew-Desktop_Qt_5_14_1_GCC_64bit-Debug/tst/Torch_test TorchTest.prof 
+pprof --web /home/app t app.prof 
 
 
 ref:

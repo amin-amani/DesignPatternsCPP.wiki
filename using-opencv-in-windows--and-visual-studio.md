@@ -1,3 +1,5 @@
+set configuration to X64
+
 go to project properties -> vc++ directories -> include directories 
 
 C:\opencv\build\include;

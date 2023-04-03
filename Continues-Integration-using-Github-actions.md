@@ -57,6 +57,15 @@ now you can copy repository content to docker. so inside docker, you can build y
 
 folder then push it with "build skip" push comment.
 
+To prevent loop we use this if command:
+```
+if [[ $(git log --format=%B -n 1 $GITHUB_SHA) == *"build skip"* ]]; then
+          echo "Commit message contains 'build skip'. Exiting job."
+          exit 0
+        fi 
+          docker build . --file Dockerfile --tag ubuntu-20.04-qt5.14:amin
+```
+
 ```
 name: Build and Test
 

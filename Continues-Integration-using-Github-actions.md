@@ -13,6 +13,8 @@ id_rsa.pub
 id_rsa
 
 ``` 
+![public key image](https://github.com/amin-amani/DesignPatternsCPP/blob/master/Docs/ssh.png)
+
 add these two files to your repository. then open the .pub file and copy its content.in GitHub goto settings->ssh key add file content as 
 
 public key.

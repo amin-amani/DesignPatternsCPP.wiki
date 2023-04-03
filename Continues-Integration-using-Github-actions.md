@@ -65,7 +65,7 @@ if [[ $(git log --format=%B -n 1 $GITHUB_SHA) == *"build skip"* ]]; then
         fi 
           docker build . --file Dockerfile --tag ubuntu-20.04-qt5.14:amin
 ```
-
+and it is h whole action script you should put this yaml file in this path `.github/workflows/`
 ```
 name: Build and Test
 

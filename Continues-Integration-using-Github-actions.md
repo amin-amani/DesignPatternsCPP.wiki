@@ -81,13 +81,7 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v2
-      
-    - name: docker login
-      env:
-        DOCKER_USER: ${{secrets.DOCKER_USERNAME}}
-        DOCKER_PASSWORD: ${{secrets.DOCKER_ACCESS_TOKEN}}
-      run: |
-        docker login -u $DOCKER_USER -p $DOCKER_PASSWORD 
+
     - name: Build the Docker image
       run:  |
         if [[ $(git log --format=%B -n 1 $GITHUB_SHA) == *"build skip"* ]]; then

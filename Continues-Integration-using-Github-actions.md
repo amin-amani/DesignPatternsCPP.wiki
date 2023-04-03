@@ -57,6 +57,44 @@ now you can copy repository content to docker. so inside docker, you can build y
 
 folder then push it with "build skip" push comment.
 
+```
+name: Build and Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+      
+    - name: docker login
+      env:
+        DOCKER_USER: ${{secrets.DOCKER_USERNAME}}
+        DOCKER_PASSWORD: ${{secrets.DOCKER_ACCESS_TOKEN}}
+      run: |
+        docker login -u $DOCKER_USER -p $DOCKER_PASSWORD 
+    - name: Build the Docker image
+      run:  |
+        if [[ $(git log --format=%B -n 1 $GITHUB_SHA) == *"build skip"* ]]; then
+          echo "Commit message contains 'build skip'. Exiting job."
+          exit 0
+        fi 
+          docker build . --file Dockerfile --tag ubuntu-20.04-qt5.14:amin
+      
+      
+    - name: Upload artifact
+      uses: actions/upload-artifact@v2
+      with:
+        name: UI-binary
+        path: Deploy  
+```
+
 
 
 

@@ -1,18 +1,18 @@
-##Template:
+### Template:
 
-##Strategy:
+### Strategy:
 
-##Observer:
+### Observer:
 
-##Singletone:
+### Singletone:
 
-##Command:
+### Command:
 
-##Memento:
+### Memento:
 
-##Visitor:
+### Visitor:
 
-##Proxy: 
+### Proxy: 
 
-##Visitor:
+### Visitor:
 

@@ -1,8 +1,5 @@
 Although your function uses the pass-by reference method, std::thread doesn't recognize it and makes a copy of the variable. After the thread finishes, the value remains unchanged.
 
-
-Pass with binding method:
-
 ```
 #include <iostream>
 #include <thread>
@@ -20,19 +17,27 @@ void func(int &v)
 // Main function for the program
 
 int main() {
-    auto bind= std::bind(func,std::ref(var));
-    std::thread t(bind);
+
+    std::thread t(func,var);
     t.detach();
         std::this_thread::sleep_for(std::chrono::milliseconds(2000));
     (var)++;
     std::this_thread::sleep_for(std::chrono::milliseconds(10000));
    return 0;
 }
+
 ```
 
 pass reference:
 
 ```
     std::thread t(func,std::ref(var));
+```
+
+Pass with binding method:
+
+```
+    auto bind= std::bind(func,std::ref(var));
+    std::thread t(bind);
 ```
 

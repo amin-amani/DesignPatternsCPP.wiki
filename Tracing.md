@@ -6,7 +6,11 @@ break system call creates heap
 
 mmap command 
 
-\you can use catch in gdb to put break point on specific system call
+you can use catch in gdb to put break point on specific system call
+
+```
+catch brk mmap
+```
 
 ```
 gdb> p _mp

@@ -15,5 +15,7 @@ catch brk mmap
 ```
 gdb> p _mp
 gdb> call malloc_stats()
+x/64xw memory
+x/64xw mp_
 ```
 
